@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <nav>
+        <h2 class="logo">Portfolio</h2>
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About Me</a></li>
+            <li><a href="skills.html">Skills</a></li>
+            <li><a href="projects.html">Projects</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="login.html" class="active">Admin</a></li>
+            <li><button id="logoutBtn">Log Out</button></li>
+        </ul>
+    </nav>
+</header>
+
+<section class="hero">
+    <div class="hero-text">
+        <h1>Admin Dashboard</h1>
+    <p>Manage your portfolio projects from one place.</p>
+
+    </div>
+
+    <div class="admin-card">
+
+        <h2>Add New Project</h2>
+        <section class="dashboard-cards">
+
+    <div class="dashboard-card">
+        <h2 id="projectCount">0</h2>
+        <p>Total Projects</p>
+    </div>
+
+    <div class="dashboard-card">
+        <h2 id="skillCount">0</h2>
+        <p>Total Skills</p>
+    </div>
+
+    <div class="dashboard-card">
+        <h2 id="contactCount">0</h2>
+        <p>Messages</p>
+    </div>
+
+</section>
+
+        <form id="projectForm">
+
+            <input type="text" id="title" placeholder="Project Title" required>
+
+            <textarea
+                id="description"
+                placeholder="Project Description"
+                rows="6"
+                required></textarea>
+
+            <input
+                type="text"
+                id="technologies"
+                placeholder="Technologies (HTML,CSS,JavaScript,React)">
+
+            <input
+                type="text"
+                id="github"
+                placeholder="GitHub Repository Link">
+        
+            <input 
+              type="text"
+              id="image"
+              placeholder="Project Image URL">    
+
+            <button type="submit">
+                Add Project
+            </button>
+
+        </form>
+        <hr>
+        <h2>Manage Projects</h2>
+        <input
+    type="text"
+    id="searchProject"
+    placeholder="Search Project..."
+>
+        <div id="admin-projects"></div>
+
+    </div>
+
+</section>
+<hr>
+
+<h2>Manage Skills</h2>
+
+<form id="skillForm">
+
+    <input
+        type="text"
+        id="skillName"
+        placeholder="Skill Name"
+        required>
+
+    <input
+        type="text"
+        id="skillCategory"
+        placeholder="Category"
+        required>
+
+    <input
+        type="number"
+        id="skillLevel"
+        placeholder="Level (0-100)"
+        min="0"
+        max="100"
+        required>
+
+    <button type="submit">
+        Add Skill
+    </button>
+
+</form>
+
+<div id="admin-skills"></div>
+<hr>
+<h2>Contact Messages</h2>
+<div id="admin-messages"></div>
+
+
+<footer>
+    <p>@ 2026 Portfolio Website</p>
+</footer>
+
+<script src="script.js"></script>
+
+</body>
+</html>
