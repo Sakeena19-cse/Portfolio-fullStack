@@ -52,8 +52,6 @@ async function loadProjects() {
         projects.forEach(project => {
             container.innerHTML += `
                 <div class="project">
-                 <img src="${project.image}"
-                 class="project-image">
                     <h2>${project.title}</h2>
                     <p>${project.description}</p>
                     <p><strong>Technologies:</strong> ${project.technologies.join(", ")}</p>
@@ -117,7 +115,6 @@ if (projectForm) {
             description: document.getElementById("description").value,
             technologies: document.getElementById("technologies").value.split(","),
             github: document.getElementById("github").value,
-            image: document.getElementById("image").value
         };
 
         let url = "https://portfolio-fullstack-01jr.onrender.com/api/projects";
@@ -176,8 +173,6 @@ const filteredProjects = projects.filter(project =>
     container.innerHTML += `
         <div class="admin-project-card">
 
-            <img src="${project.image}" class="project-image">
-
             <h3>${project.title}</h3>
 
             <p>${project.description}</p>
@@ -194,7 +189,6 @@ const filteredProjects = projects.filter(project =>
                 '${project.description}',
                 '${project.technologies.join(",")}',
                 '${project.github}',
-                '${project.image}'
             )">
                 Edit
             </button>
@@ -213,7 +207,7 @@ const filteredProjects = projects.filter(project =>
         console.error(error);
     }
 }
-    function editProject(id, title, description, technologies, github, image) {
+    function editProject(id, title, description, technologies, github ) {
 
     editProjectId = id;
 
@@ -221,7 +215,7 @@ const filteredProjects = projects.filter(project =>
     document.getElementById("description").value = description;
     document.getElementById("technologies").value = technologies;
     document.getElementById("github").value = github;
-    document.getElementById("image").value = image;
+
 
     document.querySelector("#projectForm button").innerText = "Update Project";
 }
