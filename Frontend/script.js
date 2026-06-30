@@ -19,7 +19,7 @@ if (contactForm) {
             message: document.getElementById("message").value
         };
 
-        const response = await fetch("http://localhost:5000/api/contact", {
+        const response = await fetch("https://portfolio-fullstack-01jr.onrender.com/api/contact", {
             method: "POST",
             headers: {
                 "Content-Type":"application/json"
@@ -43,7 +43,7 @@ async function loadProjects() {
     if (!container) return;
 
     try {
-        const response = await fetch("http://localhost:5000/api/projects");
+        const response = await fetch("https://portfolio-fullstack-01jr.onrender.com/api/projects");
         const projects = await response.json();
         console.log(projects);
 
@@ -52,6 +52,8 @@ async function loadProjects() {
         projects.forEach(project => {
             container.innerHTML += `
                 <div class="project">
+                 <img src="${project.image}"
+                 class="project-image">
                     <h2>${project.title}</h2>
                     <p>${project.description}</p>
                     <p><strong>Technologies:</strong> ${project.technologies.join(", ")}</p>
@@ -72,7 +74,7 @@ loadProjects();
     if (!container) return;
 
     try {
-        const response = await fetch("http://localhost:5000/api/skills");
+        const response = await fetch("https://portfolio-fullstack-01jr.onrender.com/api/skills");
         const skills = await response.json();
 
         console.log(skills);
@@ -118,11 +120,11 @@ if (projectForm) {
             image: document.getElementById("image").value
         };
 
-        let url = "http://localhost:5000/api/projects";
+        let url = "https://portfolio-fullstack-01jr.onrender.com/api/projects";
 let method = "POST";
 
 if (editProjectId) {
-    url = `http://localhost:5000/api/projects/${editProjectId}`;
+    url = `https://portfolio-fullstack-01jr.onrender.com/api/projects/${editProjectId}`;
     method = "PUT";
 }
 
@@ -157,7 +159,7 @@ async function loadAdminProjects() {
 
     try {
 
-        const response = await fetch("http://localhost:5000/api/projects");
+        const response = await fetch("https://portfolio-fullstack-01jr.onrender.com/api/projects");
         const projects = await response.json();
         const search = document
     .getElementById("searchProject")
@@ -231,7 +233,7 @@ async function deleteProject(id) {
     try {
 
         const response = await fetch(
-            `http://localhost:5000/api/projects/${id}`,
+            `https://portfolio-fullstack-01jr.onrender.com/api/projects/${id}`,
             {
                 method: "DELETE"
             }
@@ -253,9 +255,9 @@ loadAdminProjects();
 async function loadDashboardCounts() {
     try {
         const [projectsRes, skillsRes, messagesRes] = await Promise.all([
-            fetch("http://localhost:5000/api/projects"),
-            fetch("http://localhost:5000/api/skills"),
-            fetch("http://localhost:5000/api/contact")
+            fetch("https://portfolio-fullstack-01jr.onrender.com/api/projects"),
+            fetch("https://portfolio-fullstack-01jr.onrender.com/api/skills"),
+            fetch("https://portfolio-fullstack-01jr.onrender.com/api/contact")
         ]);
 
         const projects = await projectsRes.json();
@@ -291,11 +293,11 @@ if (skillForm) {
             level: Number(document.getElementById("skillLevel").value)
         };
 
-        let url = "http://localhost:5000/api/skills";
+        let url = "https://portfolio-fullstack-01jr.onrender.com/api/skills";
         let method = "POST";
 
         if (editSkillId) {
-            url = `http://localhost:5000/api/skills/${editSkillId}`;
+            url = `https://portfolio-fullstack-01jr.onrender.com/api/skills/${editSkillId}`;
             method = "PUT";
         }
 
@@ -330,7 +332,7 @@ async function loadAdminSkills() {
 
     try {
 
-        const response = await fetch("http://localhost:5000/api/skills");
+        const response = await fetch("https://portfolio-fullstack-01jr.onrender.com/api/skills");
         const skills = await response.json();
 
         container.innerHTML = "";
@@ -389,7 +391,7 @@ async function deleteSkill(id) {
     try {
 
         const response = await fetch(
-            `http://localhost:5000/api/skills/${id}`,
+            `https://portfolio-fullstack-01jr.onrender.com/api/skills/${id}`,
             {
                 method: "DELETE"
             }
@@ -421,7 +423,7 @@ if (loginForm) {
 
         try {
 
-            const response = await fetch("http://localhost:5000/api/auth/login", {
+            const response = await fetch("https://portfolio-fullstack-01jr.onrender.com/api/auth/login", {
                 method: "POST",
                 headers: {
                     "Content-Type": "application/json"
@@ -469,7 +471,7 @@ async function loadMessages() {
 
     try {
 
-        const response = await fetch("http://localhost:5000/api/contact");
+        const response = await fetch("https://portfolio-fullstack-01jr.onrender.com/api/contact");
 
         const messages = await response.json();
 
@@ -514,7 +516,7 @@ async function deleteMessage(id) {
     try {
 
         const response = await fetch(
-            `http://localhost:5000/api/contact/${id}`,
+            `https://portfolio-fullstack-01jr.onrender.com/api/contact/${id}`,
             {
                 method: "DELETE"
             }
@@ -534,30 +536,6 @@ async function deleteMessage(id) {
 }
 const searchProject = document.getElementById("searchProject");
 
-if (searchProject) {
-
-    searchProject.addEventListener("keyup", () => {
-
-        const value = searchProject.value.toLowerCase();
-
-        const cards = document.querySelectorAll(".admin-project-card");
-
-        cards.forEach(card => {
-
-            const title = card.querySelector("h3").innerText.toLowerCase();
-
-            if (title.includes(value)) {
-                card.style.display = "block";
-            } else {
-                card.style.display = "none";
-            }
-
-        });
-
-    });
-
-}
-
-if (searchProject) {
+if (searchProject){
     searchProject.addEventListener("input", loadAdminProjects);
 }
